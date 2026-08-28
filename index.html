@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Endless Runner - Prism Rainbow Edition (Balanced)</title>
+  <title>3D Endless Runner - Prism Rainbow Edition (Extra Power-Ups)</title>
   <style>
     body {
       margin: 0;
@@ -31,9 +31,9 @@
       text-shadow: 0 0 15px rgba(255, 0, 255, 0.9), 0 0 5px #00ffff;
       z-index: 10;
     }
-    #shield-status, #magnet-status, #slowmo-status {
+    #shield-status, #magnet-status, #slowmo-status, #double-status, #speedboost-status {
       margin-top: 5px;
-      font-size: 16px;
+      font-size: 15px;
     }
     #game-over {
       display: none;
@@ -61,3 +61,9 @@
       border-radius: 8px;
       cursor: pointer;
       margin-top: 15px;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.9);
+      transition: 0.3s;
+    }
+    #game-over button:hover {
+      background-position: right center;
+      box-shadow: 0
