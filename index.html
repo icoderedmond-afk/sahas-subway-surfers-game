@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Endless Runner - Neon Nightmare</title>
+  <title>3D Endless Runner - Void Edition</title>
   <style>
     body {
       margin: 0;
       overflow: hidden;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #0a0518;
+      background-color: #000000;
     }
     #ui {
       position: absolute;
       top: 20px;
       left: 20px;
-      color: #00ffff;
+      color: #ffffff;
       font-size: 22px;
       font-weight: bold;
-      text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
       z-index: 10;
     }
     #stats-panel {
       position: absolute;
       top: 20px;
       right: 20px;
-      color: #ff00ff;
+      color: #aaaaaa;
       font-size: 18px;
       text-align: right;
-      text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
       z-index: 10;
     }
     #shield-status, #magnet-status, #slowmo-status {
@@ -43,9 +43,9 @@
       transform: translate(-50%, -50%);
       color: #fff;
       text-align: center;
-      background: rgba(10, 10, 20, 0.9);
-      border: 2px solid #ff00ff;
-      box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+      background: rgba(0, 0, 0, 0.95);
+      border: 2px solid #444444;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
       padding: 30px;
       border-radius: 10px;
       z-index: 20;
@@ -54,16 +54,16 @@
       padding: 12px 25px;
       font-size: 18px;
       font-weight: bold;
-      background: linear-gradient(45deg, #ff007f, #7f00ff);
+      background: linear-gradient(45deg, #222222, #555555);
       color: white;
-      border: none;
+      border: 1px solid #777777;
       border-radius: 5px;
       cursor: pointer;
       margin-top: 15px;
-      box-shadow: 0 0 10px rgba(255, 0, 127, 0.7);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
     }
     #game-over button:hover {
-      background: linear-gradient(45deg, #ff3399, #9933ff);
+      background: linear-gradient(45deg, #444444, #777777);
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -72,9 +72,9 @@
 
   <div id="ui">
     Score: <span id="score">0</span> | Coins: <span id="coins">0</span>
-    <div id="shield-status" style="color: #00ff66;">Shield [SPACEBAR]: READY</div>
-    <div id="magnet-status" style="color: #ff9f43;">Magnet: READY</div>
-    <div id="slowmo-status" style="color: #00d2d3;">Slow-Mo: READY</div>
+    <div id="shield-status" style="color: #aaaaaa;">Shield [SPACEBAR]: READY</div>
+    <div id="magnet-status" style="color: #888888;">Magnet: READY</div>
+    <div id="slowmo-status" style="color: #666666;">Slow-Mo: READY</div>
   </div>
 
   <div id="stats-panel">
@@ -82,10 +82,10 @@
   </div>
 
   <div id="game-over">
-    <h1 style="color: #00ffff; text-shadow: 0 0 10px rgba(0,255,255,0.8);">GAME OVER</h1>
+    <h1 style="color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.8);">GAME OVER</h1>
     <p>Final Score: <span id="final-score">0</span></p>
     <p>Coins Collected: <span id="final-coins">0</span></p>
-    <p id="new-high-score" style="color: #ffff00; font-weight: bold; display: none; text-shadow: 0 0 8px rgba(255,255,0,0.8);">New High Score!</p>
+    <p id="new-high-score" style="color: #ffffff; font-weight: bold; display: none; text-shadow: 0 0 8px rgba(255,255,255,0.8);">New High Score!</p>
     <button onclick="resetGame()">Try Again</button>
   </div>
 
@@ -155,7 +155,7 @@
     let speed = INITIAL_SPEED;
     let isGameOver = false;
 
-    let highScore = localStorage.getItem('runner_nightmare_high_score') || 0;
+    let highScore = localStorage.getItem('runner_void_high_score') || 0;
     document.getElementById('high-score').innerText = highScore;
 
     let isShieldActive = false;
@@ -179,8 +179,8 @@
     let isGrounded = true;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0a0518);
-    scene.fog = new THREE.FogExp2(0x0a0518, 0.015);
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = new THREE.FogExp2(0x000000, 0.02);
 
     const clock = new THREE.Clock();
 
@@ -190,22 +190,22 @@
     renderer.setPixelRatio(window.devicePixelRatio);
     document.body.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0x333333, 1.0);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xff00ff, 1.2);
+    const dirLight = new THREE.DirectionalLight(0x555555, 1.0);
     dirLight.position.set(10, 25, 10);
     scene.add(dirLight);
 
-    const pointLight = new THREE.PointLight(0x00ffff, 2, 50);
+    const pointLight = new THREE.PointLight(0xffffff, 1.5, 50);
     pointLight.position.set(0, 5, 0);
     scene.add(pointLight);
 
     const trackGeometry = new THREE.PlaneGeometry(12, 1000);
     const trackMaterial = new THREE.MeshStandardMaterial({ 
-      color: 0x141125, 
-      roughness: 0.4,
-      metalness: 0.2
+      color: 0x050505, 
+      roughness: 0.9,
+      metalness: 0.1
     });
     const track = new THREE.Mesh(trackGeometry, trackMaterial);
     track.rotation.x = -Math.PI / 2;
@@ -214,7 +214,7 @@
 
     LANES.forEach(x => {
       const railGeo = new THREE.BoxGeometry(0.2, 0.15, 1000);
-      const railMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+      const railMat = new THREE.MeshBasicMaterial({ color: 0x333333 });
       const rail1 = new THREE.Mesh(railGeo, railMat);
       const rail2 = new THREE.Mesh(railGeo, railMat);
       rail1.position.set(x - 0.8, 0.05, -400);
@@ -225,10 +225,10 @@
 
     const playerGeo = new THREE.BoxGeometry(0.8, 1.6, 0.8);
     const playerMat = new THREE.MeshStandardMaterial({ 
-      color: 0xff0055, 
-      emissive: 0xff0055, 
+      color: 0x222222, 
+      emissive: 0x111111, 
       emissiveIntensity: 0.5,
-      roughness: 0.2
+      roughness: 0.1
     });
     const player = new THREE.Mesh(playerGeo, playerMat);
     player.position.set(LANES[currentLane], BASE_Y, 0);
@@ -236,7 +236,7 @@
     player.add(pointLight);
 
     const shieldGeo = new THREE.SphereGeometry(1.2, 16, 16);
-    const shieldMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, wireframe: true, transparent: true, opacity: 0.8 });
+    const shieldMat = new THREE.MeshBasicMaterial({ color: 0x888888, wireframe: true, transparent: true, opacity: 0.5 });
     const shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
     shieldMesh.visible = false;
     player.add(shieldMesh);
@@ -251,11 +251,7 @@
     let nextSpawnZ = -20;
     let nextSceneryZ = -20;
 
-    // SCENERY DECORATIONS GENERATOR
     function spawnSceneryPair(zPos) {
-      const colors = [0x7209b7, 0x3a0ca3, 0x4361ee, 0xf72585, 0x4cc9f0];
-      
-      // Left and Right Cyberpunk Skyscrapers
       [-1, 1].forEach(side => {
         const height = Math.random() * 30 + 15;
         const width = Math.random() * 6 + 4;
@@ -264,30 +260,28 @@
 
         const bldgGeo = new THREE.BoxGeometry(width, height, depth);
         const bldgMat = new THREE.MeshStandardMaterial({
-          color: 0x0d0726,
-          roughness: 0.2,
-          metalness: 0.8,
-          emissive: colors[Math.floor(Math.random() * colors.length)],
-          emissiveIntensity: 0.2
+          color: 0x000000,
+          roughness: 0.9,
+          metalness: 0.5,
+          emissive: 0x111111,
+          emissiveIntensity: 0.1
         });
         const bldg = new THREE.Mesh(bldgGeo, bldgMat);
         bldg.position.set(xPos, height / 2 - 5, zPos);
         scene.add(bldg);
         sceneryBuildings.push(bldg);
 
-        // Neon Glow Strip on the building
         const stripGeo = new THREE.BoxGeometry(0.3, height, 0.3);
-        const stripMat = new THREE.MeshBasicMaterial({ color: colors[Math.floor(Math.random() * colors.length)] });
+        const stripMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
         const strip = new THREE.Mesh(stripGeo, stripMat);
         strip.position.set(xPos + (side * width / 2), height / 2 - 5, zPos);
         scene.add(strip);
         sceneryBuildings.push(strip);
       });
 
-      // Neon Holographic Pillars flanking the track
       [-7, 7].forEach(xPos => {
         const pillarGeo = new THREE.CylinderGeometry(0.2, 0.4, 8, 8);
-        const pillarMat = new THREE.MeshBasicMaterial({ color: 0xff00ff });
+        const pillarMat = new THREE.MeshBasicMaterial({ color: 0x444444 });
         const pillar = new THREE.Mesh(pillarGeo, pillarMat);
         pillar.position.set(xPos, 4, zPos);
         scene.add(pillar);
@@ -299,10 +293,10 @@
       const lane = laneOverride !== null ? laneOverride : LANES[Math.floor(Math.random() * LANES.length)];
       const trainGeo = new THREE.BoxGeometry(2.0, 2.8, 12);
       const trainMat = new THREE.MeshStandardMaterial({ 
-        color: 0x7b2cbf, 
-        emissive: 0x3c096c, 
-        emissiveIntensity: 0.6,
-        roughness: 0.3 
+        color: 0x111111, 
+        emissive: 0x050505, 
+        emissiveIntensity: 0.5,
+        roughness: 0.5 
       });
       const train = new THREE.Mesh(trainGeo, trainMat);
       train.position.set(lane, 1.4, zPos);
@@ -322,9 +316,9 @@
       const extrudeSettings = { depth: 2.0, bevelEnabled: false };
       const rampGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
       const rampMat = new THREE.MeshStandardMaterial({ 
-        color: 0xff9f43, 
-        emissive: 0xff6b00, 
-        emissiveIntensity: 0.7 
+        color: 0x333333, 
+        emissive: 0x111111, 
+        emissiveIntensity: 0.5 
       });
       const ramp = new THREE.Mesh(rampGeo, rampMat);
       
@@ -340,9 +334,9 @@
       
       const wallGeo = new THREE.BoxGeometry(0.5, 4, 15);
       const wallMat = new THREE.MeshStandardMaterial({ 
-        color: 0x00b4d8, 
-        emissive: 0x0077b6, 
-        emissiveIntensity: 0.4 
+        color: 0x111111, 
+        emissive: 0x050505, 
+        emissiveIntensity: 0.2 
       });
       const leftWall = new THREE.Mesh(wallGeo, wallMat);
       leftWall.position.set(-5.5, 2, 0);
@@ -354,9 +348,9 @@
 
       const roofGeo = new THREE.BoxGeometry(12, 0.5, 15);
       const roofMat = new THREE.MeshStandardMaterial({ 
-        color: 0x7209b7, 
-        emissive: 0x560bad, 
-        emissiveIntensity: 0.5 
+        color: 0x111111, 
+        emissive: 0x050505, 
+        emissiveIntensity: 0.2 
       });
       const roof = new THREE.Mesh(roofGeo, roofMat);
       roof.position.set(0, 4.25, 0);
@@ -370,9 +364,9 @@
     function spawnCoin(zPos, lane, height = 0.8) {
       const coinGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.1, 16);
       const coinMat = new THREE.MeshStandardMaterial({ 
-        color: 0xffea00, 
-        emissive: 0xffbb00, 
-        emissiveIntensity: 0.9 
+        color: 0xcccccc, 
+        emissive: 0x666666, 
+        emissiveIntensity: 0.8 
       });
       const coin = new THREE.Mesh(coinGeo, coinMat);
       coin.rotation.x = Math.PI / 2;
@@ -387,8 +381,8 @@
       
       const geo = new THREE.BoxGeometry(0.6, 0.6, 0.6);
       const mat = new THREE.MeshStandardMaterial({ 
-        color: type === 'magnet' ? 0xff00ff : 0x00ffcc,
-        emissive: type === 'magnet' ? 0xff00ff : 0x00ffcc,
+        color: 0x444444,
+        emissive: 0x222222,
         emissiveIntensity: 0.8
       });
       const powerup = new THREE.Mesh(geo, mat);
@@ -426,7 +420,7 @@
       
       for (let i = 0; i < particleCount; i++) {
         const material = new THREE.MeshBasicMaterial({
-          color: Math.random() > 0.5 ? 0xff0055 : 0x00ffff
+          color: Math.random() > 0.5 ? 0x333333 : 0x888888
         });
         const particle = new THREE.Mesh(geometry, material);
         particle.position.copy(position);
@@ -477,7 +471,7 @@
       shieldMesh.visible = true;
       playSound('shield');
       document.getElementById('shield-status').innerText = "Shield [SPACEBAR]: ACTIVE!";
-      document.getElementById('shield-status').style.color = "#00ff66";
+      document.getElementById('shield-status').style.color = "#ffffff";
     }
 
     function deactivateShield() {
@@ -489,12 +483,12 @@
       setTimeout(() => { isInvulnerable = false; }, 200);
 
       document.getElementById('shield-status').innerText = "Shield [SPACEBAR]: RECHARGING...";
-      document.getElementById('shield-status').style.color = "#ff4757";
+      document.getElementById('shield-status').style.color = "#555555";
 
       setTimeout(() => {
         shieldCooldown = false;
         document.getElementById('shield-status').innerText = "Shield [SPACEBAR]: READY";
-        document.getElementById('shield-status').style.color = "#00ff66";
+        document.getElementById('shield-status').style.color = "#aaaaaa";
       }, 11000);
     }
 
@@ -572,7 +566,6 @@
         shieldMesh.rotation.y += 3 * delta;
       }
 
-      // Move scenery structures
       for (let i = sceneryBuildings.length - 1; i >= 0; i--) {
         const b = sceneryBuildings[i];
         b.position.z += currentSpeed * delta;
@@ -707,7 +700,7 @@
       let isNewHigh = false;
       if (score > highScore) {
         highScore = score;
-        localStorage.setItem('runner_nightmare_high_score', highScore);
+        localStorage.setItem('runner_void_high_score', highScore);
         document.getElementById('high-score').innerText = highScore;
         isNewHigh = true;
       }
@@ -749,7 +742,7 @@
       shieldCooldown = false;
       shieldMesh.visible = false;
       document.getElementById('shield-status').innerText = "Shield [SPACEBAR]: READY";
-      document.getElementById('shield-status').style.color = "#00ff66";
+      document.getElementById('shield-status').style.color = "#aaaaaa";
       document.getElementById('magnet-status').innerText = "Magnet: READY";
       document.getElementById('slowmo-status').innerText = "Slow-Mo: READY";
 
